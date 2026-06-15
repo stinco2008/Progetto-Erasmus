@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT Q&A APPLICATION - Presentation Board</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+    <link rel="stylesheet" href="css/Presentation.css">
+  </head>
+  <body>
+    <noscript>
+        <div class="noscript-alert">
+            ⚠️ JavaScript is disabled. This presentation dashboard requires JavaScript enabled to display live streaming questions.
+        </div>
+    </noscript>
+
+    <header>
+      <div class="header-left">
+          <h1 id="event-title">All the Questions</h1>
+          <div id="room-display" class="room-tag">Room Code: ---</div>
+      </div>
+      <div class="header-right">
+          <div class="lang-select-box">
+              <label id="lang-label" for="langDropdown">Language / Langue</label>
+              <select id="langDropdown" class="lang-dropdown" onchange="changeLanguage(this.value)">
+                  <option value="en">English (EN)</option>
+                  <option value="fr">Français (FR)</option>
+              </select>
+          </div>
+      </div>
+    </header>
+
+    <div class="filters-container">
+        <button id="filter-all" class="filter-btn active" onclick="setFilter(event, 'all')">All Questions</button>
+        <button id="filter-pending" class="filter-btn" onclick="setFilter(event, 'pending')">Pending Only</button>
+        <button id="filter-answered" class="filter-btn" onclick="setFilter(event, 'answered')">Answered Only</button>
+    </div>
+
+    <div class="sort-controls">
+        <label id="sort-label" for="sortOrder">Sort by</label>
+        <select id="sortOrder" class="sort-dropdown" onchange="changeSortOrder(this.value)">
+            <option value="default">Default</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="likes">Most liked</option>
+            <option value="manual">Manual order</option>
+        </select>
+        <span id="sort-hint" class="sort-hint">Drag cards to reorder</span>
+    </div>
+    
+    <div class="main-layout">
+        <main class="questions-section" aria-live="polite">
+            <h2 id="section-title">Live Timeline</h2>
+            <p id="reorder-help" class="reorder-help">Drag the cards to reorder the questions as you prefer.</p>
+            <div id="questions-list">
+                <p id="txt-empty-initial" class="empty-state">No questions yet. Scan the QR Code to submit the first one!</p>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <h3 id="sidebar-title">Scan to Ask!</h3>
+            <div id="qrcode"></div>
+            <p id="sidebar-desc" class="sidebar-desc">Point your phone camera here to participate and vote in real-time.</p>
+            <button id="deleteBtn">Delete Session</button>
+        </aside>
+    </div>
+
+    <div id="projectionView" class="projection-overlay" role="dialog" aria-modal="true">
+        <button id="btn-close-screen" class="projection-close" onclick="closeProjection()">✕ Close Screen</button>
+        <div id="projectedText" class="projection-content">Loading...</div>
+        <div id="projection-footer-text" class="projection-footer">Live Audience Question • EVENT Q&A APPLICATION Project</div>
+    </div>
+    <script src="js/Presentation.js"></script>
+  </body>
+</html>

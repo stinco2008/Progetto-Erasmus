@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT Q&A APPLICATION - Participant Room</title>
+    <link rel="stylesheet" href="css/Student.css">
+  </head>
+  <body>
+    <noscript>
+        <div class="noscript-alert">⚠️ JavaScript is required to participate in this Q&A session.</div>
+    </noscript>
+
+    <div class="container">
+        <header>
+            <h1 id="txt-title">Ask the Speaker</h1>
+            <div class="lang-box">
+                <select id="langDropdown" class="lang-dropdown" onchange="changeLanguage(this.value)">
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                </select>
+                <div id="room-display" class="room-badge">---</div>
+            </div>
+        </header>
+
+        <main>
+            <form id="questionForm" onsubmit="submitQuestion(event)">
+                <div class="form-group">
+                    <label id="lbl-name" for="nicknameInput">Your Name / Nickname (Required)</label>
+                    <input type="text" id="nicknameInput" maxlength="25" placeholder="e.g., Alex" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-msg" for="questionInput">Your Question</label>
+                    <textarea id="questionInput" rows="3" maxlength="250" required placeholder="Type your question here..."></textarea>
+                </div>
+                <button type="submit" id="btn-submit" class="submit-btn">Send Question</button>
+            </form>
+
+            <section class="timeline-section" aria-live="polite">
+                <h2 id="txt-timeline">Live Questions</h2>
+                <div id="questions-list">
+                    <p id="txt-empty" class="empty-state">No active questions yet. Be the first to ask!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/Student.js"></script>
+  </body>
+</html>

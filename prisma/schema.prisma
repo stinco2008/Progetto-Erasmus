@@ -1,0 +1,27 @@
+datasource db {
+  provider = "postgresql" // <-- Cambiato da "sqlite" a "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Session {
+  id             String     @id
+  event_name     String
+  moderator_code String
+  active         Boolean    @default(true)
+  created_at     DateTime   @default(now())
+  questions      Question[]
+}
+
+model Question {
+  id         Int      @id @default(autoincrement())
+  text       String
+  likes      Int      @default(0)
+  status     String   @default("pending") // pending, highlighted, answered
+  created_at DateTime @default(now())
+  session_id String
+  session    Session  @relation(fields: [session_id], references: [id], onDelete: Cascade)
+}

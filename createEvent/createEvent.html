@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT Q&A APPLICATION - Dashboard Creator</title>
+    <link rel="stylesheet" href="css/createEvent.css">
+  </head>
+  <body>
+    <noscript>
+        <div class="noscript-alert">⚠️ JavaScript is required to create session boards.</div>
+    </noscript>
+
+    <div class="box">
+        <header>
+            <h1 id="txt-title">Create New Session</h1>
+            <select id="langDropdown" class="lang-dropdown" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+        </header>
+
+        <main>
+            <form id="createForm" onsubmit="handleCreateSession(event)">
+                <div class="form-group">
+                    <label id="lbl-name" for="eventName">Event Name</label>
+                    <input type="text" id="eventName" required placeholder="e.g., Annual Keynote 2026">
+                </div>
+                <div class="form-group">
+                    <label id="lbl-pin" for="moderatorPin">Moderator PIN (4 Digits)</label>
+                    <input type="text" id="moderatorPin" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g., 1234">
+                </div>
+                <button type="submit" id="btn-submit" class="create-btn">Generate Q&A Board</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="js/createEvent.js" type="text/javascript" defer></script>
+  </body>
+</html>
