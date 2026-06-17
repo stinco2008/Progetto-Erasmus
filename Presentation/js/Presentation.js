@@ -128,14 +128,19 @@ async function checkModeratorAccess() {
 
     if (pinDalDatabase === pinInserito) {
         document.getElementById('room-display').innerText = `${translations[currentLang].room}${roomId.toUpperCase()}`;
-        
-        const currentPath = window.location.pathname; 
 
-        const studentLink = window.location.origin + currentPath.replace('Presentation/Presentation.html', 'Student/Student.html');
+        const baseUrl = "https://stinco2008.github.io/Progetto-Erasmus";
+
+        const studentLink = `${baseUrl}/Student/Student.html?room=${roomId}`;
+
+        console.log("Il link che lo studente aprirà è:", studentLink);
 
         const initQRCode = () => {
             if (typeof QRCode !== 'undefined') {
-                new QRCode(document.getElementById("qrcode"), {
+                const qrContainer = document.getElementById("qrcode");
+                qrContainer.innerHTML = ""; // Pulisce il vecchio QR
+                
+                new QRCode(qrContainer, {
                     text: studentLink,
                     width: 180,
                     height: 180
